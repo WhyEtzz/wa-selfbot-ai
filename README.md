@@ -105,8 +105,6 @@ On a VPS, access the dashboard via SSH tunnel:
 > ssh -L 3030:localhost:3030 user@server
 ```
 
-> Enjoyyy
-
 ## Commands
 
 | Command | Function |
