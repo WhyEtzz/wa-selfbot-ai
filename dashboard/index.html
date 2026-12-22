@@ -1,0 +1,146 @@
+<!doctype html><html lang="id"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Selfbot AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f5f9;--surface:#fff;--ink:#0f172a;--mute:#64748b;--line:#e5e9f0;--accent:#4f46e5;--accent-soft:#eef2ff;--green:#10b981;--amber:#f59e0b;--rose:#f43f5e;--radius:16px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:14px/1.5 Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);padding:24px}
+.app{max-width:1400px;margin:auto;display:grid;grid-template-columns:220px minmax(0,1fr) 330px;gap:20px;align-items:start}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+button{font:inherit;border:0;cursor:pointer;background:var(--accent);color:#fff;border-radius:10px;padding:9px 16px;font-weight:500;transition:background .15s,box-shadow .15s,transform .05s}
+button:hover{background:#4338ca}button:active{transform:translateY(1px)}
+button.alt{background:#eef1f6;color:var(--ink)}button.alt:hover{background:#e2e7ef}
+:focus-visible{outline:3px solid #c7d2fe;outline-offset:2px}
+input,select{font:inherit;color:inherit;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%;transition:border-color .15s,box-shadow .15s}
+input:focus,select:focus{outline:0;border-color:#a5b4fc;box-shadow:0 0 0 3px #e0e7ff}
+h2{font-size:15px;font-weight:600;letter-spacing:-.01em}
+.mute{color:var(--mute);font-size:12.5px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:0 1px 2px #0f172a08}
+/* sidebar */
+.side{position:sticky;top:24px;height:calc(100vh - 48px);background:#0f172a;border-radius:20px;padding:18px 12px;display:flex;flex-direction:column;gap:22px;color:#e2e8f0}
+.brand{display:flex;align-items:center;gap:10px;padding:0 8px;font-weight:700;font-size:15px;color:#fff}
+.brand svg{color:#818cf8;width:24px;height:24px}
+#nav{display:flex;flex-direction:column;gap:4px}
+#nav button{display:flex;align-items:center;gap:10px;width:100%;background:transparent;color:#94a3b8;padding:10px 12px;border-radius:10px;text-align:left;font-weight:500}
+#nav button:hover{background:#ffffff0f;color:#fff}
+#nav button.on{background:var(--accent);color:#fff;box-shadow:0 4px 12px #4f46e54d}
+.conn{margin-top:auto;display:flex;align-items:center;gap:8px;padding:10px 12px;background:#ffffff0a;border-radius:10px;font-size:12px;color:#cbd5e1}
+.dot{width:8px;height:8px;border-radius:50%;background:#64748b;flex:none}.dot.on{background:var(--green);box-shadow:0 0 0 4px #10b98133}
+/* main */
+main,aside{display:flex;flex-direction:column;gap:16px;min-width:0}
+.search{position:relative}
+.search svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--mute)}
+.search input{padding-left:38px;background:var(--surface);border-radius:12px}
+.hero{background:linear-gradient(135deg,#eef2ff,#f5f3ff);border:1px solid #e0e7ff;border-radius:var(--radius);padding:24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.eyebrow{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.hero h1{font-size:21px;font-weight:600;letter-spacing:-.02em;margin:6px 0 4px}
+.row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;box-shadow:0 1px 2px #0f172a08;position:relative;overflow:hidden}
+.stat .bar{position:absolute;left:0;top:0;bottom:0;width:4px}
+.stat.s1 .bar{background:var(--accent)}.stat.s2 .bar{background:var(--amber)}.stat.s3 .bar{background:var(--rose)}
+.stat span{display:block;font-size:12.5px;color:var(--mute);font-weight:500}
+.stat strong{display:block;font-size:28px;font-weight:700;letter-spacing:-.02em;margin:6px 0 10px}
+.meter{height:5px;border-radius:99px;background:#eef1f6;overflow:hidden}
+.meter b{display:block;height:100%;border-radius:99px;background:var(--accent);transition:width .4s}
+.stat.s2 .meter b{background:var(--amber)}.stat.s3 .meter b{background:var(--rose)}
+.bars{display:flex;align-items:flex-end;gap:5px;height:120px;margin-top:16px;padding-top:8px;border-bottom:1px solid var(--line)}
+.bars button{flex:1;padding:0;border-radius:5px 5px 0 0;background:#c7d2fe;min-height:4px;transition:background .15s,height .3s}
+.bars button:hover{background:#818cf8}.bars button.on{background:var(--accent)}
+.item{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.item:last-child{border-bottom:0;padding-bottom:0}
+.item-body{min-width:0;flex:1;overflow-wrap:anywhere}
+.item-title{font-weight:500}
+.item-actions{display:flex;gap:6px;flex-wrap:wrap}
+.item-actions button{padding:6px 12px;font-size:12.5px;border-radius:8px}
+.tag{display:inline-block;background:var(--accent-soft);color:var(--accent);border-radius:99px;padding:2px 9px;font-size:11px;font-weight:600;margin-right:7px;vertical-align:1px}
+.empty{color:var(--mute);font-size:13px;padding:6px 0}
+#logs,#plug,#chats{max-height:440px;overflow:auto}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center;margin-top:14px}
+.days div{padding:8px 2px;border-radius:10px;background:#f8fafc;border:1px solid var(--line);font-size:12px;line-height:1.6}
+.days .on{background:var(--accent-soft);border-color:#c7d2fe}
+.days b{font-size:14px;color:var(--accent)}
+.qr-card{display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
+.qr-card img{width:220px;max-width:100%;border-radius:12px;border:1px solid var(--line);background:#fff;padding:8px}
+#codebox{display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+pre{width:100%;background:#0f172a;color:#e2e8f0;border-radius:12px;padding:16px;overflow:auto;max-height:360px;font:12px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre-wrap}
+form label{display:block;font-weight:500;font-size:13px;margin-bottom:14px}
+form input,form select{margin-top:6px}
+#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#0f172a;color:#fff;padding:11px 20px;border-radius:12px;font-size:13px;box-shadow:0 10px 30px #0f172a40;z-index:10}
+[hidden]{display:none!important}
+@media(max-width:1050px){.app{grid-template-columns:190px minmax(0,1fr)}aside{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}aside>h2{display:none}aside .card{height:100%}}
+@media(max-width:760px){body{padding:12px}.app{grid-template-columns:1fr;gap:14px}.side{position:static;height:auto;flex-direction:row;align-items:center;padding:10px;gap:10px;border-radius:16px;flex-wrap:wrap}
+.brand span{display:none}#nav{flex-direction:row;flex:1;justify-content:center;overflow:auto}#nav button{width:auto;padding:9px}#nav button span{display:none}.conn{margin-top:0}
+.hero{padding:18px}.hero h1{font-size:18px}.row{grid-template-columns:1fr}aside{grid-template-columns:1fr}}
+</style>
+<div class="app">
+<aside class="side">
+<div class="brand"><svg viewBox="0 0 24 24"><rect x="4" y="7" width="16" height="12" rx="4"/><path d="M9 12h.01M15 12h.01M12 7V4M9 16h6"/></svg><span>Selfbot AI</span></div>
+<nav id="nav" aria-label="Menu"></nav>
+<div class="conn"><i class="dot" id="dot"></i><span id="conn-label">Menghubungkan...</span></div>
+</aside>
+<main>
+<div class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" placeholder="Cari aktivitas, fitur, atau chat" aria-label="Cari"></div>
+<section data-v="home"><div class="hero"><div><span class="eyebrow">Ringkasan</span><h1 id="head">Menghubungkan...</h1><p class="mute" id="uptime"></p></div><button data-go="set">Atur bot</button></div></section>
+<div id="qr" data-v="home"></div>
+<section data-v="home"><div class="row" id="stats"></div></section>
+<section class="card" data-v="home log"><h2>Aktivitas 24 jam</h2><p class="mute">Klik batang untuk menyaring per jam</p><div class="bars" id="bars"></div></section>
+<section class="card" data-v="home log"><h2>Log</h2><div id="logs"></div></section>
+<section class="card" data-v="feat"><h2>Fitur plugin</h2><p class="mute" style="margin-bottom:8px">Minta fitur baru lewat perintah ai di WhatsApp</p><div id="plug"></div></section>
+<section data-v="feat" id="codebox" hidden class="card"><pre id="code"></pre><button class="alt" id="close">Tutup kode</button></section>
+<section class="card" data-v="chat"><h2>Riwayat chat AI</h2><p class="mute" style="margin-bottom:8px">Terhapus otomatis setelah 24 jam</p><div id="chats"></div></section>
+<section class="card" data-v="set"><h2>Pengaturan</h2><form id="form" style="margin-top:16px">
+<label>Prefix<input name="PREFIX" required></label><label>Model freepi<input name="FREEPI_MODEL" required></label>
+<label>Batas langkah agent<input name="MAX_STEPS" type="number" min="1" max="30" required></label>
+<label>Markdown dan HTML langsung di chat<select name="RICH"><option value="true">Aktif</option><option value="false">Kirim sebagai file</option></select></label>
+<label>Mode bot<select name="MODE"><option value="self">Self bot (hanya akun ini)</option><option value="owner">Owner bot (akun ini dan nomor owner)</option><option value="public">Public bot (semua orang)</option></select></label>
+<label>Nomor owner (pisahkan dengan koma)<input name="OWNER" inputmode="tel" placeholder="62812xxxx, 62813xxxx"></label>
+<button>Simpan pengaturan</button></form></section>
+</main>
+<aside>
+<div class="card"><h2 id="month"></h2><p class="mute">Jumlah perintah per hari</p><div class="days" id="days"></div></div>
+<h2>Menunggu persetujuan</h2><div class="card" id="pend"></div>
+<h2>Tugas berjalan</h2><div class="card" id="tasks"></div>
+</aside></div><div id="toast" role="status" hidden></div>
+<script>
+const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';')
+let d,view='home',hour=null,filled=false,toastTimer
+const tabs={home:['Ringkasan','M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z'],log:['Aktivitas','M5 20V10M12 20V4M19 20v-7'],feat:['Fitur','M12 6C9 4 6 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1v14'],chat:['Chat','M4 5h16v11H9l-5 4z'],set:['Pengaturan','M4 7h10M18 7h2M4 17h4M12 17h8M16 5v4M10 15v4']}
+$('nav').innerHTML=Object.entries(tabs).map(([k,[n,p]])=>`<button data-go="${k}" title="${n}" aria-label="${n}"><svg viewBox="0 0 24 24"><path d="${p}"/></svg><span>${n}</span></button>`).join('')
+const btn=(act,id,label,cls='')=>`<button class="${cls}" data-act="${act}" data-id="${esc(id)}">${label}</button>`
+const list=(rows,empty)=>rows.join('')||`<p class="empty">${empty}</p>`
+const item=(title,sub,buttons='')=>`<div class="item"><div class="item-body"><div class="item-title">${title}</div><div class="mute">${sub}</div></div>${buttons?`<div class="item-actions">${buttons}</div>`:''}</div>`
+const toast=t=>{clearTimeout(toastTimer);$('toast').textContent=t;$('toast').hidden=false;toastTimer=setTimeout(()=>$('toast').hidden=true,3000)}
+function draw(){
+document.querySelectorAll('[data-v]').forEach(e=>e.hidden=!e.dataset.v.includes(view)||(e.id==='codebox'&&!$('code').textContent))
+document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.go===view))
+if(!d)return
+const q=$('q').value.toLowerCase(),has=(...s)=>s.join(' ').toLowerCase().includes(q)
+$('head').textContent=(d.status==='open'?'Bot aktif lewat ':'Bot belum terhubung, status '+d.status+' di ')+d.lib
+$('uptime').textContent=`Aktif ${Math.round((Date.now()-d.boot)/60000)} menit`
+$('dot').className='dot'+(d.status==='open'?' on':'')
+$('conn-label').textContent=d.status==='open'?'Terhubung':d.status==='starting'?'Menghubungkan...':'Status: '+d.status
+$('qr').innerHTML=d.qr?`<div class="card qr-card"><h2>Scan untuk menautkan WhatsApp</h2><img alt="QR" src="${d.qr}"></div>`:''
+$('stats').innerHTML=[['Perintah hari ini',d.days[d.today]||0,'s1',(d.days[d.today]||0)*2],['Fitur plugin',d.plugins.length,'s2',d.plugins.length*8],['RAM (MB)',Math.round(d.ram/1048576),'s3',d.ram/10485760]].map(([n,v,c,p])=>`<div class="stat ${c}"><i class="bar"></i><span>${n}</span><strong>${v}</strong><div class="meter"><b style="width:${Math.min(p,100)}%"></b></div></div>`).join('')
+const hours=Array(24).fill(0);d.logs.forEach(l=>hours[new Date(l.t).getHours()]++);const max=Math.max(1,...hours)
+$('bars').innerHTML=hours.map((n,h)=>`<button data-hour="${h}" class="${hour===h?'on':''}" style="height:${n/max*100}%" title="Jam ${h}: ${n} aktivitas" aria-label="Jam ${h}: ${n} aktivitas"></button>`).join('')
+$('logs').innerHTML=list(d.logs.filter(l=>(hour===null||new Date(l.t).getHours()===hour)&&has(l.type,l.text)).slice(0,view==='home'?8:100).map(l=>item(`<span class="tag">${esc(l.type)}</span>${esc(l.text)}`,new Date(l.t).toLocaleString('id'))),'Belum ada aktivitas')
+$('plug').innerHTML=list(d.plugins.filter(p=>has(p.name,p.desc)).map(p=>item(esc(p.name),esc(p.desc),btn('code',p.name,'Lihat kode','alt')+btn('remove',p.name,'Hapus'))),'Belum ada fitur')
+const ids=[...new Set(d.chats.map(c=>c.chat))]
+$('chats').innerHTML=list(ids.map(id=>{const m=d.chats.filter(c=>c.chat===id);return m.some(x=>has(id,x.text))?item(esc(id.split('@')[0]),m.slice(-6).map(x=>`<b>${x.role==='user'?'Kamu':'Bot'}:</b> ${esc(x.text.slice(0,200))}`).join('<br>'),btn('clear',id,'Hapus riwayat','alt')):''}),'Belum ada chat tersimpan')
+$('pend').innerHTML=list(d.pending.map(p=>item(esc(p.title),esc(p.detail),btn('approve',p.chat,'Setujui')+btn('reject',p.chat,'Tolak','alt'))),'Tidak ada')
+$('tasks').innerHTML=list(d.tasks.map(t=>item(esc(t.text),'Langkah '+t.step,btn('stop',t.chat,'Hentikan','alt'))),'Tidak ada tugas')
+$('month').textContent=new Date().toLocaleDateString('id',{month:'long',year:'numeric'})
+$('days').innerHTML=[6,5,4,3,2,1,0].map(i=>{const x=new Date(Date.now()-i*864e5);return `<div class="${i?'':'on'}"><span class="mute">${x.toLocaleDateString('id',{weekday:'short'})}</span><br>${x.getDate()}<br><b>${d.days[x.toLocaleDateString('sv')]||0}</b></div>`}).join('')
+if(!filled){filled=true;for(const [k,v] of Object.entries(d.settings))$('form').elements[k].value=v}
+}
+async function act(action,id,value){const r=await fetch('/act',{method:'POST',headers:{'x-dash':'1','content-type':'application/json'},body:JSON.stringify({action,id,value})}),j=await r.json();if(!r.ok)throw Error(j.message||'Aksi ditolak');return j.message}
+async function tick(){try{d=await(await fetch('/api')).json();draw()}catch{$('head').textContent='Bot tidak berjalan';$('dot').className='dot';$('conn-label').textContent='Tidak terhubung'}}
+document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return
+const {go,hour:h,act:a,id}=b.dataset
+if(go){view=go;draw()}else if(h){hour=hour===+h?null:+h;draw()}else if(b.id==='close'){$('code').textContent='';draw()}
+else if(a){if((a==='remove'||a==='approve'||a==='clear')&&!confirm(a==='approve'?'Setujui aksi ini?':'Yakin dihapus?'))return
+try{const m=await act(a,id);if(a==='code'){$('code').textContent=m;draw()}else{toast(m);tick()}}catch(err){toast(err.message)}}})
+$('q').oninput=draw
+$('form').onsubmit=async e=>{e.preventDefault();try{toast(await act('settings',null,Object.fromEntries(new FormData(e.target))));tick()}catch(err){toast(err.message)}}
+draw();tick();setInterval(tick,3000)
+</script></html>
