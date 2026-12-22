@@ -1,3 +1,23 @@
-{"name":"wa-selfbot-ai","type":"module","engines":{"node":">=20.9"},
-"scripts":{"start":"node --env-file=.env index.js","postinstall":"playwright install chromium"},
-"dependencies":{"baileys":"npm:@innovatorssoft/baileys@7.4.11","zapo-js":"^1.14.0","@zapo-js/store-sqlite":"^1.0.0","better-sqlite3":"*","axios":"^1","cheerio":"^1","playwright":"^1","pino":"^9","qrcode":"^1","qrcode-terminal":"^0.12.0"}}
+{
+  "name": "wa-selfbot-ai",
+  "type": "module",
+  "engines": {
+    "node": ">=20.9"
+  },
+  "scripts": {
+    "start": "node --env-file=.env index.js",
+    "postinstall": "playwright install chromium"
+  },
+  "dependencies": {
+    "baileys": "npm:@innovatorssoft/baileys@7.4.11",
+    "zapo-js": "^1.14.0",
+    "@zapo-js/store-sqlite": "^1.0.0",
+    "better-sqlite3": "*",
+    "axios": "^1",
+    "cheerio": "^1",
+    "playwright": "^1",
+    "pino": "^9",
+    "qrcode": "^1",
+    "qrcode-terminal": "^0.12.0"
+  }
+}
