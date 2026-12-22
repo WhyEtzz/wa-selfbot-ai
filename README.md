@@ -1,5 +1,5 @@
 <p align="center">
-<img src="https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExMTlnM3hvZnJ2Ym5vemJmNThtcWl5c2w1bnJkbzJvYTI2ZXdraGZubSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/8JCIWBz8oRRLZmZhNn/giphy.gif" alt="anime" width="128" height="128"/>
+<img src="https://i.giphy.com/8JCIWBz8oRRLZmZhNn.webp" alt="anime" width="128" height="128"/>
 </p>
 
 <p align="center">
