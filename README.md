@@ -52,28 +52,24 @@ Clone this project
 ```
 > git clone <this-repo-url>
 > cd wa-selfbot-ai
-
 ```
 
 Install the script:
 
 ```
 > npm install
-
 ```
 
 install Chromium dependencies first:
 
 ```
 > npx playwright install-deps chromium
-
 ```
 
 Copy `.env.example` to `.env`, then fill in `FREEPI_API_KEY` (get it at [freepi.ai/dashboard/api](https://freepi.ai/dashboard/api)):
 
 ```
 > cp .env.example .env
-
 ```
 
 ### Usage
@@ -82,7 +78,6 @@ Copy `.env.example` to `.env`, then fill in `FREEPI_API_KEY` (get it at [freepi.
 
 ```
 > npm start
-
 ```
 
 2. Open the dashboard at `http://localhost:3030`, then scan the QR code
@@ -96,21 +91,18 @@ Examples:
 .ai create a weather check feature
 .ai download <tiktok/ig link>
 .ai turn the photo I replied to into a sticker
-
 ```
 
 4. Stop The Script
 
 ```
 > ctrl + c
-
 ```
 
 On a VPS, access the dashboard via SSH tunnel:
 
 ```
 > ssh -L 3030:localhost:3030 user@server
-
 ```
 
 > Enjoyyy
